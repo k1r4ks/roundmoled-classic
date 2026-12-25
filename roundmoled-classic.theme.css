@@ -1,0 +1,266 @@
+/**
+ * @name Roundmoled Classic
+ * @description Black AMOLED theme with rounded panels and macOS-style window buttons. Built on midnight, inspired by Roundmoled.
+ * @author refact0r (midnight), Roundmoled Classic contributors
+ * @version 1.0.0
+ * @license MIT
+*/
+
+/* import theme modules */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+
+body {
+    /* font options */
+    --font: ''; /* change to '' for default discord font */
+    --code-font: ''; /* change to '' for default discord font */
+    font-weight: 400; /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+
+    /* animation/transition options */
+    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* top bar options */
+    --top-bar-height: 32px; /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: off; /* off: default position, hide: hide buttons completely, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: on; /* off: default window controls, on: custom window controls */
+    --window-control-size: 10px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: off; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url('https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg'); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(--white); /* icon color when button is hovered/selected */
+    --custom-dms-background: off; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(''); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(70deg, var(--blue-2), var(--purple-2), var(--red-2)); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url(''); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(--bg-3); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* chatbar options */
+    --custom-chatbar: off; /* off: default chatbar, separated: chatbar separated from chat */
+    --chatbar-height: 47px; /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+}
+
+/* color options */
+:root {
+    --colors: on; /* off: discord default colors, on: midnight custom colors */
+
+    /* text colors */
+    --text-0: #ffffff; /* text on colored elements */
+    --text-1: #ffffff; /* other normally white text */
+    --text-2: #dcdde1; /* headings and important text */
+    --text-3: #c4c6cc; /* normal text */
+    --text-4: #8e9199; /* icon buttons and channels */
+    --text-5: #5d6068; /* muted channels/chats and timestamps */
+
+    /* background and dark colors */
+    --bg-1: #262626; /* dark buttons when clicked */
+    --bg-2: #1a1a1a; /* dark buttons */
+    --bg-3: #0b0b0b; /* spacing, secondary elements */
+    --bg-4: #000000; /* main background color */
+    --hover: rgba(255, 255, 255, 0.04); /* channels and buttons when hovered */
+    --active: rgba(255, 255, 255, 0.075); /* channels and buttons when clicked or selected */
+    --active-2: rgba(255, 255, 255, 0.11); /* extra state for transparent buttons */
+    --message-hover: rgba(255, 255, 255, 0.03); /* messages when hovered */
+
+    /* accent colors */
+    --accent-1: var(--blue-1); /* links and other accent text */
+    --accent-2: var(--blue-2); /* small accent elements */
+    --accent-3: var(--blue-3); /* accent buttons */
+    --accent-4: var(--blue-4); /* accent buttons when hovered */
+    --accent-5: var(--blue-5); /* accent buttons when clicked */
+    --accent-new: #da373c; /* stuff that's normally red like mute/deafen buttons */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 90%) 40%, transparent); /* background of messages that mention you */
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 95%) 40%, transparent); /* background of messages that mention you when hovered */
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent); /* background of messages that reply to you */
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent); /* background of messages that reply to you when hovered */
+
+    /* status indicator colors */
+    --online: #40a258; /* change to #40a258 for default */
+    --dnd: #d83a41; /* change to #d83a41 for default */
+    --idle: #cc954c; /* change to #cc954c for default */
+    --streaming: #9147ff; /* change to ##9147ff for default */
+    --offline: #82838b; /* change to #82838b for default offline color */
+
+    /* border colors */
+    --border-light: #141414; /* general light border color */
+    --border: #1f1f1f; /* general normal border color */
+    --border-hover: #2a2a2a; /* border color of panels when hovered */
+    --button-border: hsl(220, 0%, 100%, 0.1); /* neutral border color of buttons */
+
+    /* base colors */
+    --red-1: oklch(75% 0.12 0);
+    --red-2: oklch(70% 0.12 0);
+    --red-3: oklch(65% 0.12 0);
+    --red-4: oklch(60% 0.12 0);
+    --red-5: oklch(55% 0.12 0);
+
+    --green-1: oklch(75% 0.11 170);
+    --green-2: oklch(70% 0.11 170);
+    --green-3: oklch(65% 0.11 170);
+    --green-4: oklch(60% 0.11 170);
+    --green-5: oklch(55% 0.11 160);
+
+    --blue-1: #7ea2ff;
+    --blue-2: #5b7cf0;
+    --blue-3: #5865f2;
+    --blue-4: #4752c4;
+    --blue-5: #3c45a5;
+
+    --yellow-1: oklch(80% 0.11 90);
+    --yellow-2: oklch(75% 0.11 90);
+    --yellow-3: oklch(70% 0.11 90);
+    --yellow-4: oklch(65% 0.11 90);
+    --yellow-5: oklch(60% 0.11 90);
+
+    --purple-1: oklch(75% 0.11 310);
+    --purple-2: oklch(70% 0.11 310);
+    --purple-3: oklch(65% 0.11 310);
+    --purple-4: oklch(60% 0.11 310);
+    --purple-5: oklch(55% 0.11 310);
+}
+
+/* background between panels */
+body,
+.theme-dark:not(.custom-user-profile-theme) {
+    --app-frame-background: #0b0b0b !important;
+}
+
+/* corner radius of the main panels */
+body {
+    --radius-lg: 18px;
+}
+
+/* round window buttons, macOS style: green, yellow, red */
+.winButtons_3zSH5d {
+    display: flex !important;
+    align-items: center;
+}
+.winButtons_3zSH5d::before {
+    order: -3;
+}
+/* green: maximize */
+.winButtons_3zSH5d .winButtonMinMax_3zSH5d:nth-child(2) {
+    order: -2;
+}
+.winButtons_3zSH5d .winButtonMinMax_3zSH5d:nth-child(2)::after {
+    background-color: #28c840 !important;
+}
+/* yellow: minimize */
+.winButtons_3zSH5d .winButtonMinMax_3zSH5d:nth-child(1) {
+    order: -1;
+}
+.winButtons_3zSH5d .winButtonMinMax_3zSH5d:nth-child(1)::after {
+    background-color: #febc2e !important;
+}
+/* red: close */
+.winButtons_3zSH5d .winButtonClose_3zSH5d::after {
+    background-color: #ff5f57 !important;
+}
+
+/* icons inside the buttons on hover */
+.winButtons_3zSH5d .winButton_3zSH5d:hover::after {
+    filter: none;
+}
+.winButtons_3zSH5d:hover .winButtonMinMax_3zSH5d:nth-child(2)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4 8.2V4.6a.6.6 0 0 1 .6-.6H8.2zM10 5.8v3.6a.6.6 0 0 1-.6.6H5.8z' fill='%23006500'/%3E%3C/svg%3E");
+}
+.winButtons_3zSH5d:hover .winButtonMinMax_3zSH5d:nth-child(1)::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7h7' fill='none' stroke='%23995700' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.winButtons_3zSH5d:hover .winButtonClose_3zSH5d::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M4.5 4.5l5 5M9.5 4.5l-5 5' fill='none' stroke='%237e0508' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* hide the back and forward arrows in the top left corner */
+.bar_3zSH5d .backForwardButtons_nS9Yqn {
+    visibility: hidden !important;
+    pointer-events: none !important;
+}
+
+/* rounded corners of the Discord window itself.
+   Needs "Enable Window Transparency" in Equicord or Vencord settings */
+:root {
+    --window-radius: 18px; /* window corner radius */
+    --window-edge: rgba(255, 255, 255, 0.14); /* thin line along the window edge */
+}
+html,
+body {
+    background: transparent !important;
+}
+#app-mount {
+    clip-path: inset(0 round var(--window-radius));
+}
+#app-mount::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    border: 1px solid var(--window-edge);
+    border-radius: var(--window-radius);
+    pointer-events: none;
+}
+
+/* square corners when the window is maximized (as wide as the monitor) or a video is fullscreen.
+   CSS cannot detect a maximized window, so common monitor widths are listed here */
+@media (display-mode: fullscreen),
+    (min-width: 1092px) and (max-width: 1094px) and (min-device-width: 1092px) and (max-device-width: 1094px),
+    (min-width: 1096px) and (max-width: 1098px) and (min-device-width: 1096px) and (max-device-width: 1098px),
+    (min-width: 1279px) and (max-width: 1281px) and (min-device-width: 1279px) and (max-device-width: 1281px),
+    (min-width: 1365px) and (max-width: 1367px) and (min-device-width: 1365px) and (max-device-width: 1367px),
+    (min-width: 1439px) and (max-width: 1441px) and (min-device-width: 1439px) and (max-device-width: 1441px),
+    (min-width: 1462px) and (max-width: 1464px) and (min-device-width: 1462px) and (max-device-width: 1464px),
+    (min-width: 1503px) and (max-width: 1505px) and (min-device-width: 1503px) and (max-device-width: 1505px),
+    (min-width: 1535px) and (max-width: 1537px) and (min-device-width: 1535px) and (max-device-width: 1537px),
+    (min-width: 1599px) and (max-width: 1601px) and (min-device-width: 1599px) and (max-device-width: 1601px),
+    (min-width: 1645px) and (max-width: 1647px) and (min-device-width: 1645px) and (max-device-width: 1647px),
+    (min-width: 1679px) and (max-width: 1681px) and (min-device-width: 1679px) and (max-device-width: 1681px),
+    (min-width: 1706px) and (max-width: 1708px) and (min-device-width: 1706px) and (max-device-width: 1708px),
+    (min-width: 1828px) and (max-width: 1830px) and (min-device-width: 1828px) and (max-device-width: 1830px),
+    (min-width: 1919px) and (max-width: 1921px) and (min-device-width: 1919px) and (max-device-width: 1921px),
+    (min-width: 2047px) and (max-width: 2049px) and (min-device-width: 2047px) and (max-device-width: 2049px),
+    (min-width: 2193px) and (max-width: 2195px) and (min-device-width: 2193px) and (max-device-width: 2195px),
+    (min-width: 2194px) and (max-width: 2196px) and (min-device-width: 2194px) and (max-device-width: 2196px),
+    (min-width: 2255px) and (max-width: 2257px) and (min-device-width: 2255px) and (max-device-width: 2257px),
+    (min-width: 2399px) and (max-width: 2401px) and (min-device-width: 2399px) and (max-device-width: 2401px),
+    (min-width: 2559px) and (max-width: 2561px) and (min-device-width: 2559px) and (max-device-width: 2561px),
+    (min-width: 2742px) and (max-width: 2744px) and (min-device-width: 2742px) and (max-device-width: 2744px),
+    (min-width: 2879px) and (max-width: 2881px) and (min-device-width: 2879px) and (max-device-width: 2881px),
+    (min-width: 3071px) and (max-width: 3073px) and (min-device-width: 3071px) and (max-device-width: 3073px),
+    (min-width: 3199px) and (max-width: 3201px) and (min-device-width: 3199px) and (max-device-width: 3201px),
+    (min-width: 3439px) and (max-width: 3441px) and (min-device-width: 3439px) and (max-device-width: 3441px),
+    (min-width: 3839px) and (max-width: 3841px) and (min-device-width: 3839px) and (max-device-width: 3841px),
+    (min-width: 5119px) and (max-width: 5121px) and (min-device-width: 5119px) and (max-device-width: 5121px) {
+    #app-mount {
+        clip-path: none;
+    }
+    #app-mount::after {
+        display: none;
+    }
+}
